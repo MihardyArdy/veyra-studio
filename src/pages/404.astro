@@ -1,0 +1,45 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { SITE_CONFIG } from '../data/veyra-content';
+---
+
+<!doctype html>
+<html lang="id" class="theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman Tidak Ditemukan — Veyra Studio</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-[#161513] text-[#ECE8E0] min-h-screen flex flex-col justify-between">
+    <header class="veyra-container py-6 border-b border-[#34312C]">
+      <a href="/" class="font-serif text-[17px] tracking-[0.22em] text-[#ECE8E0] uppercase">
+        {SITE_CONFIG.brandName}
+      </a>
+    </header>
+    <main class="veyra-container py-28 flex-1 flex flex-col justify-center items-start">
+      <p class="text-mono-meta text-[#C2A682] mb-5">404 / HALAMAN TIDAK DITEMUKAN</p>
+      <h1 class="text-section-h2 text-[#ECE8E0] max-w-[16ch] mb-6">
+        Ruang yang Anda cari belum tersedia.
+      </h1>
+      <p class="text-body-std text-[#B3ABA0] max-w-[48ch] mb-10">
+        Kembali ke halaman utama untuk melihat filosofi, disiplin layanan, dan studi konsep demonstrasi Veyra Studio.
+      </p>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center min-h-[52px] px-8 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300"
+      >
+        Kembali ke Beranda
+      </a>
+    </main>
+    <footer class="veyra-container py-6 border-t border-[#34312C] text-mono-meta text-[#B3ABA0]">
+      {SITE_CONFIG.copyright} · Website Demonstrasi Portofolio
+    </footer>
+  </body>
+</html>

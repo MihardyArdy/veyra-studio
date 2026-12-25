@@ -1,0 +1,49 @@
+---
+import { CONVERSION_CONTENT, SITE_CONFIG } from '../data/veyra-content';
+import Icon from './Icon.astro';
+---
+
+<div
+  id="notice-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="notice-modal-heading"
+  data-theme="dark"
+  class="drawer-backdrop theme-dark fixed inset-0 z-[90] bg-[#161513]/82 flex items-center justify-center p-4 sm:p-6"
+>
+  <div class="sim-modal-panel w-full max-w-[500px] bg-[#23211D] text-[#ECE8E0] border border-[#34312C] overflow-hidden">
+    <div class="flex items-center justify-between px-5 sm:px-7 h-[64px] border-b border-[#34312C]">
+      <span id="notice-modal-label" class="text-mono-meta text-[#C2A682]">Informasi Demonstrasi</span>
+      <button
+        id="notice-modal-close"
+        type="button"
+        aria-label="Tutup pemberitahuan"
+        class="inline-flex items-center justify-center w-12 h-12 -mr-3 text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+      >
+        <Icon name="close" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-7 space-y-5">
+      <h2
+        id="notice-modal-heading"
+        class="font-serif text-[clamp(1.6rem,2.6vw,2rem)] font-normal leading-[1.16] text-[#ECE8E0]"
+      >
+        {CONVERSION_CONTENT.privacyLabel}
+      </h2>
+      <p id="notice-modal-body" class="text-body-std text-[#B3ABA0] leading-relaxed">
+        {SITE_CONFIG.demoDisclaimer}
+      </p>
+      <div class="pt-2">
+        <button
+          id="notice-modal-dismiss"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[48px] px-7 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
+        >
+          Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

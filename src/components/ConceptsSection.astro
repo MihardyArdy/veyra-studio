@@ -1,0 +1,167 @@
+---
+import { CONCEPTS, CONCEPTS_HEADER } from '../data/veyra-content';
+import ResponsivePicture from './ResponsivePicture.astro';
+import Icon from './Icon.astro';
+
+const [concept01, concept02, concept03, concept04] = CONCEPTS;
+---
+
+<section
+  id="konsep"
+  data-theme="dark"
+  aria-labelledby="heading-konsep"
+  class="theme-dark bg-[#161513] text-[#ECE8E0] veyra-section-py"
+>
+  <div class="veyra-container">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-7 mb-16 md:mb-20 lg:mb-28 items-end">
+      <div class="lg:col-span-7">
+        <p class="scroll-fade-up text-mono-meta text-[#C2A682] mb-5 md:mb-6">
+          {CONCEPTS_HEADER.indexLabel}
+        </p>
+        <h2 id="heading-konsep" class="scroll-fade-up text-section-h2 text-[#ECE8E0] max-w-[14ch]">
+          {CONCEPTS_HEADER.headline}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="scroll-fade-up text-body-std text-[#B3ABA0] max-w-[56ch] border-l border-[#8C6F4E] pl-5">
+          {CONCEPTS_HEADER.intro}
+        </p>
+      </div>
+    </div>
+
+    <!-- Staggered Editorial Magazine Gallery -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-16 md:gap-x-8 lg:gap-x-7 lg:gap-y-28 items-start">
+      <!-- Row 1 Left: VS—01 Rumah Kala (7 cols) -->
+      <article class="lg:col-span-7 lg:col-start-1">
+        <button
+          type="button"
+          data-concept-open={concept01.id}
+          aria-haspopup="dialog"
+          aria-controls="concept-drawer"
+          class="concept-card block w-full text-left cursor-pointer group"
+        >
+          <div class={`curtain-reveal relative overflow-hidden ${concept01.aspectClass} bg-[#23211D]`}>
+            <ResponsivePicture
+              image={concept01.gallery[0].image}
+              sizes="(min-width: 1024px) 1440px, (max-width: 767px) calc(100vw - 40px), calc(50vw - 48px)"
+              objectPosition="64% 48%"
+              imgClass="concept-card-img"
+            />
+          </div>
+
+          <div class="pt-5 md:pt-6 border-t border-[#34312C] mt-5 space-y-3">
+            <p class="text-mono-meta text-[#C2A682]">{concept01.meta}</p>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h3 class="text-concept-title text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+                {concept01.title}
+              </h3>
+              <span class="inline-flex items-center gap-2 text-ui text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300 shrink-0">
+                <span>{concept01.ctaLabel}</span>
+                <Icon name="arrow-right" class="concept-card-arrow w-3.5 h-3.5" />
+              </span>
+            </div>
+            <p class="text-body-std text-[#B3ABA0] max-w-[58ch]">{concept01.summary}</p>
+          </div>
+        </button>
+      </article>
+
+      <!-- Row 1 Right: VS—02 Apartemen Senja (4 cols, offset col-start-9 + pushed down) -->
+      <article class="lg:col-span-4 lg:col-start-9 lg:mt-24">
+        <button
+          type="button"
+          data-concept-open={concept02.id}
+          aria-haspopup="dialog"
+          aria-controls="concept-drawer"
+          class="concept-card block w-full text-left cursor-pointer group"
+        >
+          <div class={`curtain-reveal relative overflow-hidden ${concept02.aspectClass} bg-[#23211D]`}>
+            <ResponsivePicture
+              image={concept02.gallery[0].image}
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1440px) 32vw, 440px"
+              imgClass="concept-card-img"
+            />
+          </div>
+
+          <div class="pt-5 md:pt-6 border-t border-[#34312C] mt-5 space-y-3">
+            <p class="text-mono-meta text-[#C2A682]">{concept02.meta}</p>
+            <h3 class="text-concept-title text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+              {concept02.title}
+            </h3>
+            <p class="text-body-std text-[#B3ABA0]">{concept02.summary}</p>
+            <span class="inline-flex items-center gap-2 pt-1 text-ui text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+              <span>{concept02.ctaLabel}</span>
+              <Icon name="arrow-right" class="concept-card-arrow w-3.5 h-3.5" />
+            </span>
+          </div>
+        </button>
+      </article>
+
+      <!-- Row 2 Left: VS—03 Kōbō Ruang (6 cols) -->
+      <article class="lg:col-span-6 lg:col-start-1">
+        <button
+          type="button"
+          data-concept-open={concept03.id}
+          aria-haspopup="dialog"
+          aria-controls="concept-drawer"
+          class="concept-card block w-full text-left cursor-pointer group"
+        >
+          <div class={`curtain-reveal relative overflow-hidden ${concept03.aspectClass} bg-[#23211D]`}>
+            <ResponsivePicture
+              image={concept03.gallery[0].image}
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1440px) 48vw, 660px"
+              imgClass="concept-card-img"
+            />
+          </div>
+
+          <div class="pt-5 md:pt-6 border-t border-[#34312C] mt-5 space-y-3">
+            <p class="text-mono-meta text-[#C2A682]">{concept03.meta}</p>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h3 class="text-concept-title text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+                {concept03.title}
+              </h3>
+              <span class="inline-flex items-center gap-2 text-ui text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300 shrink-0">
+                <span>{concept03.ctaLabel}</span>
+                <Icon name="arrow-right" class="concept-card-arrow w-3.5 h-3.5" />
+              </span>
+            </div>
+            <p class="text-body-std text-[#B3ABA0] max-w-[54ch]">{concept03.summary}</p>
+          </div>
+        </button>
+      </article>
+
+      <!-- Row 2 Right: VS—04 Paviliun Batu (5 cols, col-start-8, staggered vertically) -->
+      <article class="lg:col-span-5 lg:col-start-8 lg:mt-20">
+        <button
+          type="button"
+          data-concept-open={concept04.id}
+          aria-haspopup="dialog"
+          aria-controls="concept-drawer"
+          class="concept-card block w-full text-left cursor-pointer group"
+        >
+          <div class={`curtain-reveal relative overflow-hidden ${concept04.aspectClass} bg-[#23211D]`}>
+            <ResponsivePicture
+              image={concept04.gallery[0].image}
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1440px) 40vw, 550px"
+              imgClass="concept-card-img"
+            />
+          </div>
+
+          <div class="pt-5 md:pt-6 border-t border-[#34312C] mt-5 space-y-3">
+            <p class="text-mono-meta text-[#C2A682]">{concept04.meta}</p>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+              <h3 class="text-concept-title text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+                {concept04.title}
+              </h3>
+              <span class="inline-flex items-center gap-2 text-ui text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300 shrink-0">
+                <span>{concept04.ctaLabel}</span>
+                <Icon name="arrow-right" class="concept-card-arrow w-3.5 h-3.5" />
+              </span>
+            </div>
+            <p class="text-body-std text-[#B3ABA0]">{concept04.summary}</p>
+          </div>
+        </button>
+      </article>
+    </div>
+  </div>
+</section>

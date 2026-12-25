@@ -1,0 +1,99 @@
+---
+import { HERO_CONTENT, IMAGES } from '../data/veyra-content';
+import ResponsivePicture from './ResponsivePicture.astro';
+import Icon from './Icon.astro';
+---
+
+<section
+  id="top"
+  data-theme="dark"
+  aria-label="Beranda Veyra Studio"
+  class="theme-dark relative w-full h-[100svh] min-h-[640px] md:min-h-[700px] lg:max-h-[1020px] bg-[#161513] overflow-hidden flex items-end"
+>
+  <!-- z-0: Full-Bleed Architectural Canvas with Parallax & Intro Scale -->
+  <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div id="hero-parallax" class="hero-parallax-layer w-full h-[112%] -mt-[2%] will-change-transform">
+      <div class="hero-media-inner w-full h-full will-change-transform">
+        <ResponsivePicture
+          image={IMAGES.heroRumahKala}
+          sizes="100vw"
+          priority={true}
+          objectPositionClass="object-[62%_38%] md:object-[68%_46%]"
+          altOverride={IMAGES.heroRumahKala.alt}
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- z-10: Dual Legibility Scrim Veils (no decorative color gradients) -->
+  <div class="hero-scrim-desktop absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
+  <div class="hero-scrim-top absolute inset-x-0 top-0 h-[132px] z-10 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- z-20: Asymmetric Editorial Content Grid -->
+  <div class="relative z-20 w-full pb-10 sm:pb-14 md:pb-16 lg:pb-24 pt-28">
+    <div class="veyra-container">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-6 lg:gap-x-7 items-end">
+        <!-- Zone B: Primary Typography Block (Cols 1-7) -->
+        <div class="md:col-span-8 lg:col-span-7">
+          <p class="hero-reveal-fade text-mono-meta text-[#C2A682] tracking-[0.16em] mb-4 md:mb-5">
+            {HERO_CONTENT.eyebrow}
+          </p>
+
+          <h1 class="text-hero text-[#ECE8E0] max-w-[14ch] md:max-w-none">
+            <span class="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+              <span class="hero-reveal-line block">{HERO_CONTENT.headlineLine1}</span>
+            </span>
+            <span class="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+              <span class="hero-reveal-line block italic font-light">
+                {HERO_CONTENT.headlineLine2}
+              </span>
+            </span>
+          </h1>
+
+          <p class="hero-reveal-fade text-body-lead text-[#ECE8E0]/90 max-w-[46ch] mt-5 md:mt-6">
+            {HERO_CONTENT.subheadline}
+          </p>
+
+          <div class="hero-reveal-cta flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 mt-8 md:mt-10">
+            <button
+              type="button"
+              data-wa-trigger="general"
+              data-wa-label="Hero · Konsultasi via WhatsApp"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[52px] px-8 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
+            >
+              <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
+              <span>{HERO_CONTENT.primaryCta}</span>
+            </button>
+
+            <a
+              href="#konsep"
+              class="editorial-underline self-start sm:self-auto min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300"
+            >
+              <span>{HERO_CONTENT.secondaryCta}</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Zone C: Visual Reference Caption & Scroll Cue (Cols 10-12) -->
+        <div class="hidden md:flex md:col-span-4 lg:col-span-3 lg:col-start-10 flex-col items-end text-right gap-8 hero-reveal-fade">
+          <div class="space-y-1">
+            <p class="text-mono-meta text-[#ECE8E0]/95">{HERO_CONTENT.visualCode}</p>
+            <p class="text-mono-meta text-[#C2A682]">{HERO_CONTENT.visualMeta}</p>
+          </div>
+
+          <a
+            href="#filosofi"
+            class="inline-flex items-center gap-3 text-mono-meta text-[#B3ABA0] hover:text-[#ECE8E0] transition-colors duration-300 group"
+            aria-label="Gulir ke bagian filosofi"
+          >
+            <span>{HERO_CONTENT.scrollCue}</span>
+            <span class="relative block w-px h-10 bg-[#ECE8E0]/25 overflow-hidden" aria-hidden="true">
+              <span class="scroll-cue-bar absolute inset-0 bg-[#ECE8E0]"></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

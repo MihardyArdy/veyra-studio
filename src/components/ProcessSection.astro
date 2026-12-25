@@ -1,0 +1,82 @@
+---
+import { PROCESS_HEADER, PROCESS_STAGES } from '../data/veyra-content';
+---
+
+<section
+  id="proses"
+  data-theme="light"
+  aria-labelledby="heading-proses"
+  class="theme-light bg-[#FAF8F4] text-[#1A1816] veyra-section-py border-t border-[#D4CEC3]"
+>
+  <div class="veyra-container">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-7 mb-16 md:mb-20 lg:mb-24 items-end">
+      <div class="lg:col-span-7">
+        <p class="scroll-fade-up text-mono-meta text-[#6D5438] mb-5 md:mb-6">
+          {PROCESS_HEADER.indexLabel}
+        </p>
+        <h2
+          id="heading-proses"
+          class="scroll-fade-up text-section-h2 text-[#1A1816] max-w-[15ch]"
+        >
+          {PROCESS_HEADER.headline}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="scroll-fade-up text-body-std text-[#57524A] max-w-[48ch]">
+          {PROCESS_HEADER.intro}
+        </p>
+      </div>
+    </div>
+
+    <!-- Scroll-Linked Architectural Timeline -->
+    <div id="process-timeline" class="relative">
+      <!-- Desktop Horizontal Track (≥1024px) -->
+      <div
+        class="hidden lg:block absolute top-[21px] left-0 right-0 h-px bg-[#D4CEC3]"
+        aria-hidden="true"
+      >
+        <div
+          id="process-progress-x"
+          class="h-full w-full bg-[#8C6F4E] origin-left scale-x-0 will-change-transform"
+        ></div>
+      </div>
+
+      <!-- Mobile Vertical Track (<768px) -->
+      <div
+        class="md:hidden absolute top-2 bottom-2 left-[5px] w-px bg-[#D4CEC3]"
+        aria-hidden="true"
+      >
+        <div
+          id="process-progress-y"
+          class="w-full h-full bg-[#8C6F4E] origin-top scale-y-0 will-change-transform"
+        ></div>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-10 md:gap-x-10 md:gap-y-12 lg:gap-x-7">
+        {PROCESS_STAGES.map((stage, index) => (
+          <li
+            data-process-stage={index}
+            class="process-stage relative pl-8 md:pl-0 md:border-t md:border-[#D4CEC3] md:pt-8 lg:border-t-0 lg:pt-0"
+          >
+            <!-- Timeline Marker Dot -->
+            <span
+              class="process-stage-dot absolute left-0 top-[7px] md:top-[-4px] lg:top-[17px] w-[11px] h-[11px] bg-[#FAF8F4] border border-[#8C6F4E] transition-colors duration-300"
+              aria-hidden="true"
+            ></span>
+
+            <div class="lg:pt-12 space-y-3">
+              <span class="process-stage-num block font-mono text-[13px] tracking-[0.14em] tabular-nums">
+                {stage.number}
+              </span>
+              <h3 class="text-editorial-h3 text-[#1A1816] text-[clamp(1.45rem,1.9vw,1.8rem)] leading-[1.2] max-w-[18ch]">
+                {stage.title}
+              </h3>
+              <p class="text-body-std text-[#57524A] max-w-[40ch]">{stage.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

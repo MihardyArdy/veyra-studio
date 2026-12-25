@@ -1,0 +1,75 @@
+---
+import { MATERIALS, MATERIALS_HEADER } from '../data/veyra-content';
+import ResponsivePicture from './ResponsivePicture.astro';
+---
+
+<section
+  id="materialitas"
+  data-theme="light"
+  aria-labelledby="heading-materialitas"
+  class="theme-light bg-[#F2EFE9] text-[#1A1816] veyra-section-py"
+>
+  <div class="veyra-container">
+    <!-- Section Header -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-x-7 mb-14 md:mb-20 lg:mb-24 items-end">
+      <div class="lg:col-span-7">
+        <p class="scroll-fade-up text-mono-meta text-[#6D5438] mb-5 md:mb-6">
+          {MATERIALS_HEADER.indexLabel}
+        </p>
+        <h2
+          id="heading-materialitas"
+          class="scroll-fade-up text-section-h2 text-[#1A1816] max-w-[15ch]"
+        >
+          {MATERIALS_HEADER.headline}
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="scroll-fade-up text-body-std text-[#57524A] max-w-[50ch]">
+          {MATERIALS_HEADER.intro}
+        </p>
+      </div>
+    </div>
+
+    <!-- Editorial Triptych (Asymmetric Offsets & Non-Uniform Ratios) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 md:gap-x-8 lg:gap-x-7 items-start">
+      {MATERIALS.map((item, idx) => {
+        const isThird = idx === 2;
+        const aspectResponsive = isThird
+          ? 'aspect-[16/10] md:aspect-[16/9] lg:aspect-[5/6]'
+          : item.aspectClass;
+        return (
+          <article
+            class={`material-card scroll-fade-up group ${item.offsetClass} ${
+              isThird ? 'md:col-span-2 lg:col-span-1' : ''
+            }`}
+          >
+            <div class="relative pt-4 border-t border-[#D4CEC3]">
+              <span
+                class="material-card-rule block absolute top-[-1px] left-0 right-0 h-[1.5px] bg-[#8C6F4E] pointer-events-none"
+                aria-hidden="true"
+              ></span>
+
+              <div class={`overflow-hidden ${aspectResponsive} bg-[#D4CEC3]/40`}>
+                <ResponsivePicture
+                  image={item.image}
+                  sizes={
+                    isThird
+                      ? '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 80px), (max-width: 1440px) 31vw, 420px'
+                      : '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1440px) 31vw, 420px'
+                  }
+                  imgClass="transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:contrast-[1.04]"
+                />
+              </div>
+
+              <div class="pt-5 space-y-2.5">
+                <p class="text-mono-meta text-[#6D5438]">MAT—{item.code}</p>
+                <h3 class="text-concept-title text-[#1A1816]">{item.title}</h3>
+                <p class="text-body-std text-[#57524A] max-w-[46ch]">{item.description}</p>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

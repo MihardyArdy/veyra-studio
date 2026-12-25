@@ -1,0 +1,99 @@
+---
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+
+import { IMAGES, SITE_CONFIG } from '../data/veyra-content';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ManifestoSection from '../components/ManifestoSection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import ConceptsSection from '../components/ConceptsSection.astro';
+import ConceptDrawer from '../components/ConceptDrawer.astro';
+import MaterialsSection from '../components/MaterialsSection.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import ConversionFooterSection from '../components/ConversionFooterSection.astro';
+import MobileStickyCta from '../components/MobileStickyCta.astro';
+import WhatsAppSimModal from '../components/WhatsAppSimModal.astro';
+import PrivacyNoticeModal from '../components/PrivacyNoticeModal.astro';
+
+const heroAvifSrcSet = IMAGES.heroRumahKala.widths
+  .map((w) => `/images/${IMAGES.heroRumahKala.baseName}-${w}w.avif ${w}w`)
+  .join(', ');
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{SITE_CONFIG.title}</title>
+    <meta name="description" content={SITE_CONFIG.description} />
+
+    <!-- Demo Mode Guardrail: Prevent Indexing & Do Not Emit LocalBusiness JSON-LD -->
+    {SITE_CONFIG.isDemoMode && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta name="theme-color" content="#161513" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Veyra Studio" />
+    <meta property="og:title" content={SITE_CONFIG.title} />
+    <meta property="og:description" content={SITE_CONFIG.description} />
+    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={SITE_CONFIG.title} />
+    <meta name="twitter:description" content={SITE_CONFIG.description} />
+    <meta name="twitter:image" content="/images/og-image.jpg" />
+
+    <!-- Preload Hero LCP AVIF -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset={heroAvifSrcSet}
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <!-- Gate initial motion states before paint to avoid flash & keep no-JS fully visible -->
+    <script is:inline>
+      document.documentElement.classList.add('js-motion');
+    </script>
+  </head>
+
+  <body class="bg-[#161513] text-[#1A1816] antialiased">
+    <a href="#main-content" class="skip-link">Lompat ke konten utama</a>
+
+    <Navbar />
+
+    <main id="main-content">
+      <HeroSection />
+      <ManifestoSection />
+      <ServicesSection />
+      <ConceptsSection />
+      <MaterialsSection />
+      <ProcessSection />
+      <ConversionFooterSection />
+    </main>
+
+    <ConceptDrawer />
+    <WhatsAppSimModal />
+    <PrivacyNoticeModal />
+    <MobileStickyCta />
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

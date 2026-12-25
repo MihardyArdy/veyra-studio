@@ -1,0 +1,57 @@
+---
+import type { ImageAssetMeta } from '../data/veyra-content';
+
+interface Props {
+  image: ImageAssetMeta;
+  sizes: string;
+  class?: string;
+  imgClass?: string;
+  priority?: boolean;
+  objectPosition?: string;
+  objectPositionClass?: string;
+  altOverride?: string;
+}
+
+const {
+  image,
+  sizes,
+  class: pictureClass = '',
+  imgClass = '',
+  priority = false,
+  objectPosition,
+  objectPositionClass,
+  altOverride,
+} = Astro.props;
+
+const avifSrcSet = image.widths
+  .map((w) => `/images/${image.baseName}-${w}w.avif ${w}w`)
+  .join(', ');
+const webpSrcSet = image.widths
+  .map((w) => `/images/${image.baseName}-${w}w.webp ${w}w`)
+  .join(', ');
+const fallbackWidth = image.widths.includes(1440)
+  ? 1440
+  : image.widths[image.widths.length - 1];
+const fallbackSrc = `/images/${image.baseName}-${fallbackWidth}w.webp`;
+const inlinePos = objectPositionClass
+  ? undefined
+  : `object-position: ${objectPosition ?? image.objectPosition ?? '50% 50%'};`;
+---
+
+<picture class={`block w-full h-full ${pictureClass}`}>
+  <source type="image/avif" srcset={avifSrcSet} sizes={sizes} />
+  <source type="image/webp" srcset={webpSrcSet} sizes={sizes} />
+  <img
+    src={fallbackSrc}
+    srcset={webpSrcSet}
+    sizes={sizes}
+    width={image.naturalWidth}
+    height={image.naturalHeight}
+    alt={altOverride ?? image.alt}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    style={inlinePos}
+    class={`block w-full h-full object-cover ${objectPositionClass ?? ''} ${imgClass}`}
+  />
+</picture>

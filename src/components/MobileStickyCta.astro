@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  id="mobile-sticky-cta"
+  data-theme="dark"
+  aria-hidden="true"
+  class="mobile-sticky-cta theme-dark md:hidden fixed bottom-0 left-0 right-0 z-40 h-[56px] bg-[#2D3D34] border-t border-[#34312C] flex items-center"
+>
+  <button
+    type="button"
+    data-wa-trigger="general"
+    data-wa-label="Sticky Mobile · Konsultasi via WhatsApp"
+    class="w-full h-full px-5 inline-flex items-center justify-center gap-2.5 text-ui text-[#ECE8E0] hover:bg-[#1A1816] transition-colors duration-300 cursor-pointer"
+  >
+    <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
+    <span>Konsultasi via WhatsApp</span>
+  </button>
+</div>

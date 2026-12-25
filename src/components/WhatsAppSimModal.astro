@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  id="wa-sim-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="wa-sim-heading"
+  data-theme="dark"
+  class="drawer-backdrop theme-dark fixed inset-0 z-[90] bg-[#161513]/82 flex items-center justify-center p-4 sm:p-6"
+>
+  <div class="sim-modal-panel w-full max-w-[560px] bg-[#23211D] text-[#ECE8E0] border border-[#34312C] flex flex-col max-h-[92svh] overflow-hidden">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between px-5 sm:px-7 h-[64px] border-b border-[#34312C] shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <Icon name="whatsapp" class="w-4 h-4 text-[#C2A682] shrink-0" />
+        <span class="text-mono-meta text-[#C2A682] truncate">Simulasi WhatsApp</span>
+      </div>
+      <button
+        id="wa-sim-close"
+        type="button"
+        aria-label="Tutup simulasi WhatsApp"
+        class="inline-flex items-center justify-center w-12 h-12 -mr-3 text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+      >
+        <Icon name="close" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-5 sm:p-7 space-y-6 overflow-y-auto overscroll-contain">
+      <div class="space-y-2">
+        <p id="wa-sim-context" class="text-mono-meta text-[#C2A682]">Konsultasi Umum</p>
+        <h2
+          id="wa-sim-heading"
+          class="font-serif text-[clamp(1.65rem,3vw,2.1rem)] font-normal leading-[1.15] text-[#ECE8E0]"
+        >
+          Pratinjau pesan konsultasi awal.
+        </h2>
+        <p class="text-[13.5px] leading-relaxed text-[#B3ABA0]">
+          Dalam mode demonstrasi portofolio, tautan WhatsApp disimulasikan tanpa menggunakan nomor kontak fiktif.
+        </p>
+      </div>
+
+      <!-- Simulated Message Frame -->
+      <div class="border border-[#34312C] bg-[#161513] p-5 space-y-3">
+        <p class="text-mono-meta text-[#B3ABA0]">Draf Pesan Otomatis</p>
+        <p
+          id="wa-sim-message"
+          class="text-body-std text-[#ECE8E0] whitespace-pre-wrap"
+        ></p>
+      </div>
+
+      <!-- Encoded Payload Preview (Transparent Demo Inspection) -->
+      <div class="border-t border-[#34312C] pt-4 space-y-1.5">
+        <p class="text-mono-meta text-[#B3ABA0]">Status Koneksi Produksi</p>
+        <p class="font-mono text-[11.5px] leading-relaxed text-[#B3ABA0] break-all">
+          Nomor WhatsApp produksi belum dikonfigurasi (<code class="text-[#C2A682]">PUBLIC_WHATSAPP_NUMBER</code>).
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button
+          id="wa-sim-copy"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
+        >
+          <Icon name="copy" class="w-3.5 h-3.5 wa-copy-default" />
+          <Icon name="check" class="w-3.5 h-3.5 wa-copy-done hidden" />
+          <span id="wa-sim-copy-label">Salin Draf Pesan</span>
+        </button>
+
+        <button
+          id="wa-sim-dismiss"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center min-h-[50px] px-7 border border-[#34312C] text-ui text-[#ECE8E0] hover:border-[#C2A682] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+        >
+          Tutup Pratinjau
+        </button>
+      </div>
+      <span id="wa-sim-live" class="sr-only" aria-live="polite"></span>
+    </div>
+  </div>
+</div>

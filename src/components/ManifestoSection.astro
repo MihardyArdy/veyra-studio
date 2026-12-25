@@ -1,0 +1,59 @@
+---
+import { MANIFESTO_CONTENT } from '../data/veyra-content';
+import ResponsivePicture from './ResponsivePicture.astro';
+---
+
+<section
+  id="filosofi"
+  data-theme="light"
+  aria-labelledby="heading-filosofi"
+  class="theme-light bg-[#F2EFE9] text-[#1A1816] veyra-section-py"
+>
+  <div class="veyra-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 md:gap-y-14 lg:gap-x-7 items-start">
+      <!-- Left Editorial Copy (Cols 1-6) -->
+      <div class="lg:col-span-6 lg:pt-8">
+        <p class="scroll-fade-up text-mono-meta text-[#6D5438] mb-5 md:mb-6">
+          {MANIFESTO_CONTENT.indexLabel}
+        </p>
+
+        <h2
+          id="heading-filosofi"
+          class="scroll-fade-up text-section-h2 text-[#1A1816] max-w-[14ch] sm:max-w-[16ch]"
+        >
+          {MANIFESTO_CONTENT.headline}
+        </h2>
+
+        <p class="scroll-fade-up font-serif italic font-normal text-[clamp(1.375rem,2.1vw,1.875rem)] leading-[1.32] text-[#1A1816]/90 max-w-[34ch] mt-7 md:mt-9">
+          {MANIFESTO_CONTENT.subStatement}
+        </p>
+
+        <div class="rule-draw-x w-16 h-px bg-[#8C6F4E] my-8 md:my-10" aria-hidden="true"></div>
+
+        <div class="space-y-5 max-w-[62ch]">
+          {MANIFESTO_CONTENT.paragraphs.map((paragraph) => (
+            <p class="scroll-fade-up text-body-std text-[#57524A]">{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <!-- Empty Column 7 intentionally acts as asymmetric editorial pause on desktop -->
+
+      <!-- Right Vertical Light Study Photo (Cols 8-12) -->
+      <figure class="lg:col-span-5 lg:col-start-8 md:w-[75%] md:ml-auto lg:w-full">
+        <div class="curtain-reveal overflow-hidden aspect-[4/5] md:aspect-[3/4] bg-[#D4CEC3]/35">
+          <div class="manifesto-parallax w-full h-[112%] -mt-[6%] will-change-transform">
+            <ResponsivePicture
+              image={MANIFESTO_CONTENT.image}
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 55vw, (max-width: 1440px) 38vw, 546px"
+              objectPosition="50% 50%"
+            />
+          </div>
+        </div>
+        <figcaption class="scroll-fade-up flex items-center justify-between gap-4 pt-4 border-t border-[#D4CEC3] mt-4">
+          <span class="text-mono-meta text-[#57524A]">{MANIFESTO_CONTENT.imageCaption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

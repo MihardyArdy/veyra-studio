@@ -1,0 +1,578 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   Veyra Studio — Editorial Design System Tokens
+   Warm Monolith & Quiet Tropical Brutalism
+   ============================================================================ */
+
+@theme {
+  /* 14 Prescribed Color Tokens */
+  --color-canvas-light: #f2efe9;
+  --color-surface-elevated: #faf8f4;
+  --color-canvas-dark: #161513;
+  --color-surface-dark-alt: #23211d;
+  --color-ink-dark: #1a1816;
+  --color-ink-muted-light: #57524a;
+  --color-ink-light: #ece8e0;
+  --color-ink-muted-dark: #b3aba0;
+  --color-accent-bronze: #8c6f4e;
+  --color-accent-bronze-dark: #6d5438;
+  --color-accent-bronze-light: #c2a682;
+  --color-accent-cypress: #2d3d34;
+  --color-rule-light: #d4cec3;
+  --color-rule-dark: #34312c;
+
+  /* Font Families */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Architectural Sharp Radii */
+  --radius-none: 0px;
+}
+
+:root {
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-micro: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-drawer: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --header-height-top: 80px;
+  --header-height-scrolled: 68px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-ink-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas-dark);
+    color: var(--color-ink-dark);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: #8c6f4e;
+    color: #ece8e0;
+  }
+
+  /* Strict Focus-Visible Accessibility Rings */
+  [data-theme='dark'] :focus-visible,
+  .theme-dark :focus-visible,
+  .surface-dark :focus-visible {
+    outline: 2px solid #c2a682;
+    outline-offset: 3px;
+  }
+
+  [data-theme='light'] :focus-visible,
+  .theme-light :focus-visible,
+  .surface-light :focus-visible {
+    outline: 2px solid #6d5438;
+    outline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c2a682;
+    outline-offset: 3px;
+  }
+}
+
+/* Fluid Editorial Type Scale */
+.text-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.875rem, 6.2vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+}
+
+.text-section-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.2vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+.text-editorial-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 2.4vw, 2.375rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.text-concept-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+
+.text-body-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.65;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+
+.text-body-std {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1vw, 0.96875rem);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+
+.text-ui {
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.text-mono-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.78vw, 0.71875rem);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Container & Responsive Side Margins */
+.veyra-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .veyra-container {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .veyra-container {
+    padding-inline: 64px;
+  }
+}
+
+/* Vertical Breathing Room per Spec */
+.veyra-section-py {
+  padding-block: 80px;
+}
+
+@media (min-width: 768px) {
+  .veyra-section-py {
+    padding-block: 112px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .veyra-section-py {
+    padding-block: 156px;
+  }
+}
+
+/* Hairline Underline Hover Effect */
+.nav-link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.nav-link-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-micro);
+}
+
+.nav-link-line:hover::after,
+.nav-link-line:focus-visible::after,
+.nav-link-line[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* Inline Link Static Rule with Hover Shift */
+.editorial-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+}
+
+.editorial-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.65;
+  transition: opacity 0.3s var(--ease-micro), transform 0.35s var(--ease-micro);
+}
+
+.editorial-underline:hover::after {
+  opacity: 1;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 200;
+  background-color: #ece8e0;
+  color: #161513;
+  padding: 14px 24px;
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #161513;
+  transition: top 0.2s var(--ease-micro);
+}
+
+.skip-link:focus {
+  top: 20px;
+  outline: 2px solid #8c6f4e;
+  outline-offset: 2px;
+}
+
+/* Persistent Header Scrolled State */
+.veyra-header {
+  height: var(--header-height-top);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    height 0.35s var(--ease-micro),
+    background-color 0.35s var(--ease-micro),
+    border-color 0.35s var(--ease-micro);
+}
+
+.veyra-header.is-scrolled {
+  height: var(--header-height-scrolled);
+  background-color: rgba(22, 21, 19, 0.94);
+  border-bottom-color: #34312c;
+}
+
+/* Hero Initial States — Graceful, no flash before JS runs (only gated by .js-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion .hero-reveal-line {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+
+  .js-motion .hero-reveal-cta {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+
+  .js-motion .hero-media-inner {
+    transform: scale(1.06);
+  }
+
+  .js-motion .curtain-reveal {
+    clip-path: inset(12% 0 0 0);
+  }
+
+  .js-motion .scroll-fade-up {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .js-motion .rule-draw-x {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+}
+
+/* Hero Scrim Veils — Legibility Only, Not Decorative Gradients */
+.hero-scrim-desktop {
+  background:
+    linear-gradient(
+      28deg,
+      rgba(22, 21, 19, 0.86) 0%,
+      rgba(22, 21, 19, 0.62) 32%,
+      rgba(22, 21, 19, 0.24) 62%,
+      rgba(22, 21, 19, 0.08) 100%
+    );
+}
+
+.hero-scrim-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 21, 19, 0.56) 0%,
+    rgba(22, 21, 19, 0.18) 65%,
+    rgba(22, 21, 19, 0) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-scrim-desktop {
+    background: linear-gradient(
+      to top,
+      rgba(22, 21, 19, 0.92) 0%,
+      rgba(22, 21, 19, 0.78) 40%,
+      rgba(22, 21, 19, 0.34) 68%,
+      rgba(22, 21, 19, 0.16) 100%
+    );
+  }
+}
+
+/* Accordion Smooth Grid Transition (GPU-safe, zero height animation) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--ease-architectural);
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.accordion-plus-icon {
+  transition: transform 0.35s var(--ease-architectural);
+}
+
+[aria-expanded='true'] .accordion-plus-icon {
+  transform: rotate(45deg);
+}
+
+/* Drawer & Modal Animations */
+.drawer-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-micro), visibility 0.4s var(--ease-micro);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.concept-drawer-panel {
+  transform: translateY(100%);
+  transition: transform 0.65s var(--ease-drawer);
+}
+
+@media (min-width: 768px) {
+  .concept-drawer-panel {
+    transform: translateX(100%);
+  }
+}
+
+.drawer-backdrop.is-open .concept-drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+.sim-modal-panel {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.35s var(--ease-architectural),
+    transform 0.45s var(--ease-architectural);
+}
+
+.drawer-backdrop.is-open .sim-modal-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-architectural);
+}
+
+.mobile-menu-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobile Sticky Bottom Bar */
+.mobile-sticky-cta {
+  transform: translateY(100%);
+  transition: transform 0.42s var(--ease-architectural);
+}
+
+.mobile-sticky-cta.is-visible {
+  transform: translateY(0);
+}
+
+/* Material Triptych Subtle Top Accent Rule Hover */
+.material-card-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-architectural);
+}
+
+.material-card:hover .material-card-rule,
+.material-card:focus-within .material-card-rule {
+  transform: scaleX(1);
+}
+
+/* Service Sticky Preview Crossfade */
+.service-preview-layer {
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.55s var(--ease-architectural),
+    transform 0.75s var(--ease-architectural);
+  pointer-events: none;
+}
+
+.service-preview-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Scroll Indicator Micro Line */
+@keyframes scrollPulseLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top center;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+  50.01% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+  }
+}
+
+.scroll-cue-bar {
+  animation: scrollPulseLine 2.4s var(--ease-architectural) infinite;
+}
+
+/* Process Active Stage Highlight */
+.process-stage-num {
+  color: #57524a;
+  transition: color 0.35s var(--ease-micro);
+}
+
+.process-stage.is-reached .process-stage-num {
+  color: #6d5438;
+}
+
+/* Concept Card Image Hover */
+.concept-card-img {
+  transition: transform 0.7s var(--ease-architectural);
+}
+
+.concept-card:hover .concept-card-img,
+.concept-card:focus-visible .concept-card-img {
+  transform: scale(1.03);
+}
+
+.concept-card-arrow {
+  transition: transform 0.38s var(--ease-micro);
+}
+
+.concept-card:hover .concept-card-arrow,
+.concept-card:focus-visible .concept-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Reduced Motion — Strict Accessibility Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js-motion .hero-reveal-line,
+  .js-motion .hero-reveal-fade,
+  .js-motion .scroll-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js-motion .hero-media-inner,
+  .js-motion .curtain-reveal {
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .js-motion .rule-draw-x {
+    transform: scaleX(1) !important;
+  }
+
+  .scroll-cue-bar {
+    animation: none !important;
+    transform: scaleY(1) !important;
+  }
+
+  .service-preview-layer,
+  .drawer-backdrop,
+  .concept-drawer-panel,
+  .sim-modal-panel,
+  .mobile-menu-overlay,
+  .accordion-panel {
+    transition-duration: 0.18s !important;
+  }
+
+  .concept-card:hover .concept-card-img,
+  .service-preview-layer {
+    transform: none !important;
+  }
+}

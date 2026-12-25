@@ -1,0 +1,183 @@
+---
+import {
+  CONVERSION_CONTENT,
+  FAQ_HEADER,
+  FAQS,
+  NAV_ITEMS,
+  SITE_CONFIG,
+} from '../data/veyra-content';
+import Icon from './Icon.astro';
+---
+
+<section
+  id="kontak"
+  data-theme="dark"
+  aria-labelledby="heading-konversi"
+  class="theme-dark bg-[#161513] text-[#ECE8E0] pt-20 md:pt-28 lg:pt-36 pb-10 md:pb-12"
+>
+  <div class="veyra-container">
+    <!-- Sub-section A: Compact Ruled FAQ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-7 pb-20 md:pb-28 lg:pb-32 border-b border-[#34312C]">
+      <div class="lg:col-span-4">
+        <p class="scroll-fade-up text-mono-meta text-[#C2A682] mb-4">{FAQ_HEADER.indexLabel}</p>
+        <p class="scroll-fade-up font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.18] text-[#ECE8E0] max-w-[16ch]">
+          Beberapa hal sebelum kita mulai.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8" id="faq-list">
+        {FAQS.map((faq) => (
+          <div class="border-t border-[#34312C] last:border-b" data-faq-item={faq.id}>
+            <h3>
+              <button
+                type="button"
+                data-faq-trigger={faq.id}
+                aria-expanded="false"
+                aria-controls={`faq-panel-${faq.id}`}
+                class="w-full min-h-[68px] py-6 md:py-7 flex items-center justify-between gap-6 text-left cursor-pointer group"
+              >
+                <span class="font-serif text-[clamp(1.3rem,1.9vw,1.65rem)] font-normal leading-[1.28] text-[#ECE8E0] group-hover:text-[#C2A682] transition-colors duration-300">
+                  {faq.question}
+                </span>
+                <span
+                  class="shrink-0 w-9 h-9 inline-flex items-center justify-center text-[#C2A682]"
+                  aria-hidden="true"
+                >
+                  <Icon name="plus" class="accordion-plus-icon w-4 h-4" />
+                </span>
+              </button>
+            </h3>
+
+            <div
+              id={`faq-panel-${faq.id}`}
+              data-faq-panel={faq.id}
+              data-open="false"
+              class="accordion-panel"
+            >
+              <div class="accordion-panel-inner">
+                <p class="text-body-std text-[#B3ABA0] max-w-[64ch] pb-7 pr-8">
+                  {faq.answer}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Sub-section B: Monumental Conversion Block -->
+    <div class="py-20 md:py-28 lg:py-36">
+      <div class="max-w-[920px]">
+        <p class="scroll-fade-up text-mono-meta text-[#C2A682] mb-5 md:mb-6">
+          {CONVERSION_CONTENT.indexLabel}
+        </p>
+
+        <h2
+          id="heading-konversi"
+          class="scroll-fade-up font-serif text-[clamp(2.4rem,5vw,4.75rem)] font-light leading-[1.03] tracking-[-0.02em] text-[#ECE8E0] max-w-[16ch]"
+        >
+          {CONVERSION_CONTENT.headline}
+        </h2>
+
+        <p class="scroll-fade-up text-body-lead text-[#B3ABA0] max-w-[58ch] mt-6 md:mt-8">
+          {CONVERSION_CONTENT.subcopy}
+        </p>
+
+        <div class="scroll-fade-up flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 mt-10 md:mt-12">
+          <button
+            type="button"
+            data-wa-trigger="general"
+            data-wa-label="Penutup · Mulai Konsultasi via WhatsApp"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[54px] px-9 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
+          >
+            <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
+            <span>{CONVERSION_CONTENT.primaryCta}</span>
+          </button>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={SITE_CONFIG.emailPlaceholder}
+            class="editorial-underline self-start sm:self-auto min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+          >
+            <Icon name="copy" class="w-3.5 h-3.5 copy-icon-default" />
+            <Icon name="check" class="w-3.5 h-3.5 copy-icon-done hidden text-[#C2A682]" />
+            <span id="copy-email-label">{CONVERSION_CONTENT.copyEmailCta}</span>
+          </button>
+        </div>
+
+        <p class="scroll-fade-up text-mono-meta text-[#B3ABA0] mt-5">
+          {SITE_CONFIG.emailPlaceholder}
+          <span class="text-[#C2A682]"> · placeholder sebelum produksi</span>
+        </p>
+        <span id="copy-email-live" class="sr-only" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- Sub-section C: Monolith Datum Footer -->
+    <footer class="border-t border-[#34312C] pt-10 md:pt-12">
+      <!-- Top Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-y-8 md:gap-x-7 items-start pb-10">
+        <div class="md:col-span-5 space-y-2">
+          <a
+            href="#top"
+            class="inline-block font-serif text-[18px] font-medium tracking-[0.22em] text-[#ECE8E0] uppercase"
+          >
+            {SITE_CONFIG.brandName}
+          </a>
+          <p class="text-mono-meta text-[#B3ABA0]">{SITE_CONFIG.brandSubtitle}</p>
+        </div>
+
+        <nav aria-label="Tautan footer" class="md:col-span-4 flex flex-wrap gap-x-6 gap-y-2">
+          {NAV_ITEMS.map((item) => (
+            <a
+              href={item.href}
+              class="inline-flex items-center min-h-[44px] text-ui text-[#B3ABA0] hover:text-[#ECE8E0] transition-colors duration-300"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="md:col-span-3 md:text-right flex flex-wrap md:justify-end gap-x-5 gap-y-2">
+          <button
+            type="button"
+            data-wa-trigger="general"
+            data-wa-label="Footer · WhatsApp"
+            class="inline-flex items-center min-h-[44px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+          >
+            {CONVERSION_CONTENT.footerLinks.whatsapp}
+          </button>
+          <span class="hidden md:inline-flex items-center text-[#34312C]" aria-hidden="true">·</span>
+          <button
+            type="button"
+            data-notice-open="instagram"
+            class="inline-flex items-center min-h-[44px] text-ui text-[#B3ABA0] hover:text-[#ECE8E0] transition-colors duration-300 cursor-pointer"
+          >
+            {CONVERSION_CONTENT.footerLinks.instagram}
+          </button>
+        </div>
+      </div>
+
+      <!-- Explicit Portfolio Demo Disclaimer Strip -->
+      <div class="border-t border-[#34312C] py-6">
+        <p class="text-[13px] leading-relaxed text-[#B3ABA0] max-w-[82ch]">
+          <span class="text-[#C2A682] font-medium">Mode Demonstrasi — </span>
+          {SITE_CONFIG.demoDisclaimer}
+        </p>
+      </div>
+
+      <!-- Bottom Datum Row -->
+      <div class="border-t border-[#34312C] pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-mono-meta text-[#B3ABA0]">{SITE_CONFIG.copyright}</p>
+        <button
+          type="button"
+          data-notice-open="privacy"
+          class="inline-flex items-center self-start sm:self-auto min-h-[40px] text-mono-meta text-[#B3ABA0] hover:text-[#ECE8E0] transition-colors duration-300 cursor-pointer"
+        >
+          {CONVERSION_CONTENT.privacyLabel}
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>
