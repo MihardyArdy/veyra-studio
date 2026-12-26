@@ -649,32 +649,49 @@ function initFaq(): void {
 }
 
 /* --------------------------------------------------------------------------
-   9. Copy Alurnova Email Inline Feedback (2200ms)
+   9. Email Options & Clipboard Feedback
    -------------------------------------------------------------------------- */
-function initCopyEmail(): void {
+function initEmailOptions(): void {
+  const options = document.querySelector<HTMLDetailsElement>('#email-options');
+  const trigger = options?.querySelector('summary');
   const btn = document.getElementById('copy-email-btn');
+  const label = document.getElementById('copy-email-label');
   const live = document.getElementById('copy-email-live');
-  const defaultIcon = btn?.querySelector<HTMLElement>('.copy-icon-default');
-  const doneIcon = btn?.querySelector<HTMLElement>('.copy-icon-done');
-  if (!btn || !live) return;
+  if (!options || !trigger || !btn || !label || !live) return;
 
+  options.addEventListener('keydown', (event) => {
+    if (!options.open || event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    options.open = false;
+    trigger.focus();
+  });
+
+  options.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !options.contains(event.relatedTarget)) {
+      options.open = false;
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (options.open && event.target instanceof Node && !options.contains(event.target)) {
+      options.open = false;
+    }
+  });
+
+  const copyLabel = label.textContent;
   let timer: number | undefined;
 
   btn.addEventListener('click', async () => {
-    const email = SITE_CONFIG.email;
-    const ok = await copyText(email);
-    defaultIcon?.classList.toggle('hidden', ok);
-    doneIcon?.classList.toggle('hidden', !ok);
-    live.classList.toggle('sr-only', ok);
+    const ok = await copyText(SITE_CONFIG.email);
+    label.textContent = ok ? 'Alamat email disalin' : 'Salin alamat secara manual';
     live.textContent = ok
       ? 'Alamat email Alurnova disalin.'
       : 'Silakan salin alamat email secara manual.';
 
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      defaultIcon?.classList.remove('hidden');
-      doneIcon?.classList.add('hidden');
-      live.classList.add('sr-only');
+      label.textContent = copyLabel;
       live.textContent = '';
     }, ok ? 2200 : 3200);
   });
@@ -728,5 +745,5 @@ initMobileMenu();
 initConceptDrawer();
 initNoticeModal();
 initFaq();
-initCopyEmail();
+initEmailOptions();
 initMobileStickyBar();

@@ -10,6 +10,13 @@ import {
 import Icon from './Icon.astro';
 
 const emailHref = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(SITE_CONFIG.emailSubject)}`;
+const gmailParams = new URLSearchParams({
+  view: 'cm',
+  fs: '1',
+  to: SITE_CONFIG.email,
+  su: SITE_CONFIG.emailSubject,
+});
+const gmailHref = `https://mail.google.com/mail/?${gmailParams}`;
 ---
 
 <section
@@ -97,33 +104,51 @@ const emailHref = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(SITE
             <span>{CONVERSION_CONTENT.primaryCta}</span>
           </a>
 
-          <a
-            href={emailHref}
-            class="editorial-underline self-start sm:self-auto min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300"
-          >
-            <span>Kirim Email</span>
-            <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
-          </a>
+          <details id="email-options" class="relative self-start sm:self-auto">
+            <summary class="editorial-underline min-h-[48px] list-none text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer [&::-webkit-details-marker]:hidden">
+              <span>Kirim Email</span>
+              <Icon name="plus" class="w-3.5 h-3.5" />
+            </summary>
+            <ul class="absolute bottom-full left-0 z-10 mb-2 w-60 border border-[#34312C] bg-[#23211D] p-2 shadow-lg">
+              <li>
+                <a
+                  href={gmailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[44px] items-center justify-between gap-2 px-3 text-sm text-[#ECE8E0] hover:bg-[#34312C] hover:text-[#C2A682] transition-colors duration-300"
+                >
+                  <span>Buka Gmail<span class="sr-only"> (tab baru)</span></span>
+                  <Icon name="arrow-up-right" class="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={emailHref}
+                  class="flex min-h-[44px] items-center px-3 text-sm text-[#ECE8E0] hover:bg-[#34312C] hover:text-[#C2A682] transition-colors duration-300"
+                >
+                  Aplikasi email default
+                </a>
+              </li>
+              <li>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 text-left text-sm text-[#ECE8E0] hover:bg-[#34312C] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+                >
+                  <span id="copy-email-label">Salin alamat email</span>
+                  <Icon name="copy" class="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </li>
+            </ul>
+          </details>
         </div>
 
         <div class="scroll-fade-up mt-5">
-          <p class="flex flex-wrap items-center gap-x-1.5 text-mono-meta text-[#B3ABA0]">
+          <p class="flex min-h-[44px] flex-wrap items-center gap-x-1.5 text-mono-meta text-[#B3ABA0]">
             <span>Email Alurnova</span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="text-[#ECE8E0] select-all">{SITE_CONFIG.email}</span>
-              <button
-                id="copy-email-btn"
-                type="button"
-                aria-label="Salin alamat email Alurnova"
-                title="Salin alamat email Alurnova"
-                class="inline-flex size-11 items-center justify-center text-[#B3ABA0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
-              >
-                <Icon name="copy" class="w-3.5 h-3.5 copy-icon-default" />
-                <Icon name="check" class="w-3.5 h-3.5 copy-icon-done hidden text-[#C2A682]" />
-              </button>
-            </span>
+            <span class="text-[#ECE8E0] select-all">{SITE_CONFIG.email}</span>
           </p>
-          <span id="copy-email-live" class="sr-only text-[13px] text-[#B3ABA0]" role="status"></span>
+          <span id="copy-email-live" class="sr-only" role="status"></span>
         </div>
       </div>
     </div>
