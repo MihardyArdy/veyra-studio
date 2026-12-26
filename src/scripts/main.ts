@@ -1,8 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { createWhatsAppIntent, type WhatsAppContext } from '../lib/whatsapp';
-import { CONVERSION_CONTENT, SERVICES, SITE_CONFIG } from '../data/veyra-content';
+import { SERVICES, SITE_CONFIG } from '../data/veyra-content';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -326,10 +325,6 @@ function initAnimations(): void {
       stage.classList.add('is-reached');
     });
   });
-
-  window.addEventListener('load', () => {
-    ScrollTrigger.refresh();
-  });
 }
 
 /* --------------------------------------------------------------------------
@@ -426,6 +421,7 @@ function initMobileMenu(): void {
     isOpen = true;
     lastTrigger = document.activeElement as HTMLElement | null;
     overlay.classList.add('is-open');
+    overlay.inert = false;
     overlay.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     lockBodyScroll();
@@ -436,6 +432,7 @@ function initMobileMenu(): void {
     if (!isOpen) return;
     isOpen = false;
     overlay.classList.remove('is-open');
+    overlay.inert = true;
     overlay.setAttribute('aria-hidden', 'true');
     openBtn.setAttribute('aria-expanded', 'false');
     unlockBodyScroll();
@@ -452,7 +449,7 @@ function initMobileMenu(): void {
   });
 
   overlay.querySelectorAll<HTMLElement>('[data-close-mobile-menu]').forEach((btn) => {
-    btn.addEventListener('click', () => closeMenu(false));
+    btn.addEventListener('click', () => closeMenu());
   });
 
   document.addEventListener('keydown', (e) => {
@@ -564,8 +561,6 @@ function initConceptDrawer(): { isOpen: () => boolean } {
 
   document.addEventListener('keydown', (e) => {
     if (!isOpen) return;
-    // Allow modal stacked on top of drawer to handle Escape/Tab first
-    if (document.getElementById('wa-sim-modal')?.classList.contains('is-open')) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       closeDrawer();
@@ -578,156 +573,18 @@ function initConceptDrawer(): { isOpen: () => boolean } {
 }
 
 /* --------------------------------------------------------------------------
-   7. Simulated WhatsApp Modal (Zero Fake Numbers in Demo Mode)
-   -------------------------------------------------------------------------- */
-function initWhatsAppSimulation(): void {
-  const modal = document.getElementById('wa-sim-modal');
-  const closeBtn = document.getElementById('wa-sim-close');
-  const dismissBtn = document.getElementById('wa-sim-dismiss');
-  const contextEl = document.getElementById('wa-sim-context');
-  const messageEl = document.getElementById('wa-sim-message');
-  const copyBtn = document.getElementById('wa-sim-copy');
-  const copyLabel = document.getElementById('wa-sim-copy-label');
-  const copyDefaultIcon = copyBtn?.querySelector<HTMLElement>('.wa-copy-default');
-  const copyDoneIcon = copyBtn?.querySelector<HTMLElement>('.wa-copy-done');
-  const liveEl = document.getElementById('wa-sim-live');
-  if (!modal || !closeBtn || !contextEl || !messageEl) return;
-
-  let lastTrigger: HTMLElement | null = null;
-  let currentMessage = '';
-  let isOpen = false;
-  let resetTimer: number | undefined;
-
-  const resetCopyState = () => {
-    if (copyLabel) copyLabel.textContent = 'Salin Draf Pesan';
-    copyDefaultIcon?.classList.remove('hidden');
-    copyDoneIcon?.classList.add('hidden');
-  };
-
-  const openModal = (context: WhatsAppContext, trigger: HTMLElement) => {
-    const intent = createWhatsAppIntent(context);
-    if (intent.mode === 'live' && intent.href) {
-      window.open(intent.href, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    currentMessage = intent.message;
-    contextEl.textContent = intent.contextLabel;
-    messageEl.textContent = intent.message;
-    resetCopyState();
-
-    lastTrigger = trigger;
-    if (!isOpen) {
-      isOpen = true;
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      lockBodyScroll();
-    }
-    window.setTimeout(() => closeBtn.focus(), 60);
-  };
-
-  const closeModal = () => {
-    if (!isOpen) return;
-    isOpen = false;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    unlockBodyScroll();
-    lastTrigger?.focus();
-  };
-
-  document.querySelectorAll<HTMLElement>('[data-wa-trigger]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const kind = trigger.dataset.waTrigger;
-      if (kind === 'service') {
-        openModal({ type: 'service', name: trigger.dataset.waName ?? 'Konsultasi Desain' }, trigger);
-      } else if (kind === 'concept') {
-        openModal(
-          {
-            type: 'concept',
-            name: trigger.dataset.waName ?? 'Studi Konsep',
-            code: trigger.dataset.waCode,
-          },
-          trigger
-        );
-      } else {
-        openModal({ type: 'general', label: trigger.dataset.waLabel }, trigger);
-      }
-    });
-  });
-
-  copyBtn?.addEventListener('click', async () => {
-    const ok = await copyText(currentMessage);
-    if (!ok) {
-      if (liveEl) {
-        liveEl.textContent = 'Papan klip tidak tersedia. Silakan salin draf pesan secara manual.';
-      }
-      if (copyLabel) copyLabel.textContent = 'Salin Manual';
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(resetCopyState, 2400);
-      return;
-    }
-
-    if (copyLabel) copyLabel.textContent = CONVERSION_CONTENT.copiedLabel;
-    copyDefaultIcon?.classList.add('hidden');
-    copyDoneIcon?.classList.remove('hidden');
-    if (liveEl) liveEl.textContent = 'Draf pesan konsultasi disalin ke papan klip.';
-
-    window.clearTimeout(resetTimer);
-    resetTimer = window.setTimeout(resetCopyState, 2200);
-  });
-
-  closeBtn.addEventListener('click', closeModal);
-  dismissBtn?.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!isOpen) return;
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeModal();
-      return;
-    }
-    trapFocus(e, modal);
-  });
-}
-
-/* --------------------------------------------------------------------------
-   8. Demo Notice Modal (Privacy Policy & Instagram Placeholder)
+   7. Privacy Notice Modal
    -------------------------------------------------------------------------- */
 function initNoticeModal(): void {
   const modal = document.getElementById('notice-modal');
   const closeBtn = document.getElementById('notice-modal-close');
   const dismissBtn = document.getElementById('notice-modal-dismiss');
-  const labelEl = document.getElementById('notice-modal-label');
-  const headingEl = document.getElementById('notice-modal-heading');
-  const bodyEl = document.getElementById('notice-modal-body');
-  if (!modal || !closeBtn || !labelEl || !headingEl || !bodyEl) return;
+  const trigger = document.querySelector<HTMLButtonElement>('[data-notice-open="privacy"]');
+  if (!modal || !closeBtn || !trigger) return;
 
-  let lastTrigger: HTMLElement | null = null;
   let isOpen = false;
 
-  const notices: Record<string, { label: string; heading: string; body: string }> = {
-    privacy: {
-      label: 'Mode Demonstrasi',
-      heading: 'Kebijakan Privasi',
-      body: 'Veyra Studio adalah website demonstrasi portofolio fiktif. Situs ini tidak mengumpulkan data pribadi, tidak memasang pelacak pihak ketiga, dan tidak menyimpan formulir konsultasi. Dokumen kebijakan privasi final wajib ditambahkan sebelum peluncuran produksi.',
-    },
-    instagram: {
-      label: 'Tautan Placeholder',
-      heading: 'Akun Instagram Belum Ditautkan',
-      body: `${SITE_CONFIG.demoDisclaimer} Tidak ada akun media sosial fiktif yang ditautkan pada mode demonstrasi ini.`,
-    },
-  };
-
-  const openNotice = (key: string, trigger: HTMLElement) => {
-    const content = notices[key];
-    if (!content) return;
-    labelEl.textContent = content.label;
-    headingEl.textContent = content.heading;
-    bodyEl.textContent = content.body;
-    lastTrigger = trigger;
+  const openNotice = () => {
     isOpen = true;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -741,16 +598,10 @@ function initNoticeModal(): void {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     unlockBodyScroll();
-    lastTrigger?.focus();
+    trigger.focus();
   };
 
-  document.querySelectorAll<HTMLElement>('[data-notice-open]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.noticeOpen;
-      if (key) openNotice(key, btn);
-    });
-  });
-
+  trigger.addEventListener('click', openNotice);
   closeBtn.addEventListener('click', closeNotice);
   dismissBtn?.addEventListener('click', closeNotice);
   modal.addEventListener('click', (e) => {
@@ -768,7 +619,7 @@ function initNoticeModal(): void {
 }
 
 /* --------------------------------------------------------------------------
-   9. Section 07 FAQ Single-Open Accordion
+   8. Section 07 FAQ Single-Open Accordion
    -------------------------------------------------------------------------- */
 function initFaq(): void {
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-item]'));
@@ -798,47 +649,39 @@ function initFaq(): void {
 }
 
 /* --------------------------------------------------------------------------
-   10. Copy Studio Email Inline Feedback (2200ms)
+   9. Copy Alurnova Email Inline Feedback (2200ms)
    -------------------------------------------------------------------------- */
 function initCopyEmail(): void {
   const btn = document.getElementById('copy-email-btn');
-  const label = document.getElementById('copy-email-label');
   const live = document.getElementById('copy-email-live');
   const defaultIcon = btn?.querySelector<HTMLElement>('.copy-icon-default');
   const doneIcon = btn?.querySelector<HTMLElement>('.copy-icon-done');
-  if (!btn || !label) return;
+  if (!btn || !live) return;
 
   let timer: number | undefined;
 
   btn.addEventListener('click', async () => {
-    const email = btn.dataset.email ?? SITE_CONFIG.emailPlaceholder;
+    const email = SITE_CONFIG.email;
     const ok = await copyText(email);
-    if (!ok) {
-      label.textContent = email;
-      if (live) live.textContent = `Silakan salin manual alamat email ${email}.`;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        label.textContent = CONVERSION_CONTENT.copyEmailCta;
-      }, 3200);
-      return;
-    }
-
-    label.textContent = CONVERSION_CONTENT.copiedLabel;
-    defaultIcon?.classList.add('hidden');
-    doneIcon?.classList.remove('hidden');
-    if (live) live.textContent = `Email studio ${email} disalin.`;
+    defaultIcon?.classList.toggle('hidden', ok);
+    doneIcon?.classList.toggle('hidden', !ok);
+    live.classList.toggle('sr-only', ok);
+    live.textContent = ok
+      ? 'Alamat email Alurnova disalin.'
+      : 'Silakan salin alamat email secara manual.';
 
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
-      label.textContent = CONVERSION_CONTENT.copyEmailCta;
       defaultIcon?.classList.remove('hidden');
       doneIcon?.classList.add('hidden');
-    }, 2200);
+      live.classList.add('sr-only');
+      live.textContent = '';
+    }, ok ? 2200 : 3200);
   });
 }
 
 /* --------------------------------------------------------------------------
-   11. Mobile Sticky Bottom CTA Bar (IntersectionObserver: after Hero, before Sec 07)
+   10. Mobile Sticky Bottom CTA Bar (IntersectionObserver: after Hero, before Sec 07)
    -------------------------------------------------------------------------- */
 function initMobileStickyBar(): void {
   const bar = document.getElementById('mobile-sticky-cta');
@@ -853,6 +696,7 @@ function initMobileStickyBar(): void {
     const show = !heroVisible && !footerVisible;
     bar.classList.toggle('is-visible', show);
     bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+    bar.inert = !show;
   };
 
   const heroObserver = new IntersectionObserver(
@@ -882,7 +726,6 @@ initAnimations();
 initServices();
 initMobileMenu();
 initConceptDrawer();
-initWhatsAppSimulation();
 initNoticeModal();
 initFaq();
 initCopyEmail();

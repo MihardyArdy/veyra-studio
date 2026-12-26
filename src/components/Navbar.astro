@@ -1,4 +1,5 @@
 ---
+import { buildWhatsAppLink } from '../lib/whatsapp';
 import { NAV_ITEMS, SITE_CONFIG } from '../data/veyra-content';
 import Icon from './Icon.astro';
 ---
@@ -33,10 +34,10 @@ import Icon from './Icon.astro';
 
     <!-- Right Actions -->
     <div class="flex items-center gap-3 md:gap-6 shrink-0">
-      <button
-        type="button"
-        data-wa-trigger="general"
-        data-wa-label="Navigasi · Konsultasi"
+      <a
+        href={buildWhatsAppLink()}
+        target="_blank"
+        rel="noopener noreferrer"
         class="hidden md:inline-flex items-center gap-2.5 min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer group"
       >
         <span
@@ -44,13 +45,13 @@ import Icon from './Icon.astro';
           aria-hidden="true"
         ></span>
         <span class="border-b border-[#ECE8E0]/55 group-hover:border-[#C2A682] pb-[3px] transition-colors duration-300">
-          Konsultasi
+          Kontak Alurnova
         </span>
         <Icon
           name="arrow-up-right"
           class="w-3.5 h-3.5 text-[#C2A682] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
-      </button>
+      </a>
 
       <!-- Mobile & Tablet Portrait Menu Trigger (<1024px) -->
       <button
@@ -74,6 +75,7 @@ import Icon from './Icon.astro';
   aria-modal="true"
   aria-label="Menu navigasi"
   aria-hidden="true"
+  inert
   data-theme="dark"
   class="mobile-menu-overlay theme-dark fixed inset-0 z-[70] bg-[#161513] text-[#ECE8E0] flex flex-col justify-between lg:hidden"
 >
@@ -110,16 +112,16 @@ import Icon from './Icon.astro';
     </ul>
 
     <div class="mt-10">
-      <button
-        type="button"
-        data-wa-trigger="general"
-        data-wa-label="Menu Seluler · Konsultasi"
+      <a
+        href={buildWhatsAppLink()}
+        target="_blank"
+        rel="noopener noreferrer"
         data-close-mobile-menu
         class="w-full inline-flex items-center justify-center gap-3 min-h-[54px] px-6 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
       >
         <Icon name="whatsapp" class="w-4 h-4" />
-        <span>Konsultasi via WhatsApp</span>
-      </button>
+        <span>WhatsApp Alurnova</span>
+      </a>
     </div>
   </nav>
 
@@ -128,7 +130,7 @@ import Icon from './Icon.astro';
       {SITE_CONFIG.brandSubtitle}
     </p>
     <p class="mt-2 text-[12px] leading-relaxed text-[#B3ABA0]">
-      Mode Demonstrasi Portofolio — Kontak WhatsApp disimulasikan tanpa nomor fiktif.
+      Demo portofolio Alurnova dengan Veyra Studio sebagai brand fiktif.
     </p>
   </div>
 </div>

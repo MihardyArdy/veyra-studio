@@ -1,4 +1,5 @@
 ---
+import { buildWhatsAppLink } from '../lib/whatsapp';
 import { HERO_CONTENT, IMAGES } from '../data/veyra-content';
 import ResponsivePicture from './ResponsivePicture.astro';
 import Icon from './Icon.astro';
@@ -55,15 +56,15 @@ import Icon from './Icon.astro';
           </p>
 
           <div class="hero-reveal-cta flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 mt-8 md:mt-10">
-            <button
-              type="button"
-              data-wa-trigger="general"
-              data-wa-label="Hero · Konsultasi via WhatsApp"
+            <a
+              href={buildWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[52px] px-8 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
             >
               <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
               <span>{HERO_CONTENT.primaryCta}</span>
-            </button>
+            </a>
 
             <a
               href="#konsep"

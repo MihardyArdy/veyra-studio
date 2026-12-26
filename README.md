@@ -2,7 +2,11 @@
 
 Website konsep untuk studio arsitektur dan desain interior dengan pendekatan editorial, material alami, serta arsitektur tropis kontemporer.
 
-**Proyek portofolio Alurnova** — Veyra Studio adalah konsep demonstrasi, bukan website klien atau studio arsitektur yang beroperasi. Visual arsitektur merupakan ilustrasi konsep berbantuan AI. Interaksi konsultasi WhatsApp bersifat simulasi.
+**Proyek portofolio Alurnova.** Veyra Studio adalah brand fiktif untuk demonstrasi desain dan pengembangan website. Visual arsitektur merupakan ilustrasi konsep berbantuan AI.
+
+- Situs produksi [veyra-studio.alurnova.biz.id](https://veyra-studio.alurnova.biz.id/)
+- Pengembang [Alurnova](https://alurnova.biz.id/)
+- Kontak Alurnova melalui [WhatsApp](https://wa.me/62881022467339) atau [halo@alurnova.biz.id](mailto:halo@alurnova.biz.id)
 
 ## Teknologi
 
@@ -37,7 +41,7 @@ npm run optimize:images
 
 - Layout responsif untuk desktop, tablet, dan ponsel
 - Gambar responsif dalam format AVIF dan WebP
-- Galeri studi konsep, akordeon layanan dan FAQ, serta dialog konsultasi
+- Galeri studi konsep, akordeon layanan dan FAQ, serta tautan WhatsApp dengan pesan sesuai konteks
 - Dukungan navigasi keyboard dan pengurangan animasi
 
 ### Audit Lighthouse lokal — 25 Desember 2026
@@ -49,7 +53,7 @@ npm run optimize:images
 | Best Practices | 100 | 100 |
 | SEO | 63 | 63 |
 
-Hasil audit lokal merupakan pengukuran laboratorium pada satu putaran pengujian, bukan jaminan performa pengunjung. Situs demo menggunakan `noindex, nofollow` selama pengembangan.
+Audit ini dilakukan sebelum perubahan SEO, saat pengindeksan beranda masih dinonaktifkan.
 
 ## Struktur
 
@@ -62,6 +66,6 @@ Hasil audit lokal merupakan pengukuran laboratorium pada satu putaran pengujian,
 
 ## Deployment
 
-Proyek menghasilkan situs statis pada direktori `dist/`. Konfigurasi untuk Cloudflare Workers telah disiapkan. Repository ini belum mengklaim deployment publik aktif.
+Proyek menghasilkan situs statis pada direktori `dist/`. Cloudflare Workers Static Assets menyajikan direktori tersebut dengan konfigurasi dari `wrangler.jsonc`.
 
 Dikembangkan sebagai demonstrasi kemampuan desain dan pengembangan website oleh Alurnova.

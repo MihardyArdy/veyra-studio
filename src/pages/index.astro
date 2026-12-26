@@ -20,8 +20,22 @@ import MaterialsSection from '../components/MaterialsSection.astro';
 import ProcessSection from '../components/ProcessSection.astro';
 import ConversionFooterSection from '../components/ConversionFooterSection.astro';
 import MobileStickyCta from '../components/MobileStickyCta.astro';
-import WhatsAppSimModal from '../components/WhatsAppSimModal.astro';
 import PrivacyNoticeModal from '../components/PrivacyNoticeModal.astro';
+
+const socialImage = new URL('/images/og-image.jpg', SITE_CONFIG.url).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Veyra Studio',
+  url: SITE_CONFIG.url,
+  description: SITE_CONFIG.description,
+  inLanguage: 'id',
+  creator: {
+    '@type': 'Organization',
+    name: 'Alurnova',
+    url: SITE_CONFIG.developerUrl,
+  },
+};
 
 const heroAvifSrcSet = IMAGES.heroRumahKala.widths
   .map((w) => `/images/${IMAGES.heroRumahKala.baseName}-${w}w.avif ${w}w`)
@@ -36,8 +50,7 @@ const heroAvifSrcSet = IMAGES.heroRumahKala.widths
     <title>{SITE_CONFIG.title}</title>
     <meta name="description" content={SITE_CONFIG.description} />
 
-    <!-- Demo Mode Guardrail: Prevent Indexing & Do Not Emit LocalBusiness JSON-LD -->
-    {SITE_CONFIG.isDemoMode && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={SITE_CONFIG.url} />
 
     <meta name="theme-color" content="#161513" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -48,13 +61,18 @@ const heroAvifSrcSet = IMAGES.heroRumahKala.widths
     <meta property="og:site_name" content="Veyra Studio" />
     <meta property="og:title" content={SITE_CONFIG.title} />
     <meta property="og:description" content={SITE_CONFIG.description} />
-    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta property="og:url" content={SITE_CONFIG.url} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={IMAGES.heroRumahKala.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={SITE_CONFIG.title} />
     <meta name="twitter:description" content={SITE_CONFIG.description} />
-    <meta name="twitter:image" content="/images/og-image.jpg" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={IMAGES.heroRumahKala.alt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Preload Hero LCP AVIF -->
     <link
@@ -88,7 +106,6 @@ const heroAvifSrcSet = IMAGES.heroRumahKala.widths
     </main>
 
     <ConceptDrawer />
-    <WhatsAppSimModal />
     <PrivacyNoticeModal />
     <MobileStickyCta />
 

@@ -1,5 +1,6 @@
 ---
-import { CONCEPTS } from '../data/veyra-content';
+import { buildWhatsAppLink } from '../lib/whatsapp';
+import { CONCEPTS, SITE_CONFIG } from '../data/veyra-content';
 import ResponsivePicture from './ResponsivePicture.astro';
 import Icon from './Icon.astro';
 ---
@@ -152,16 +153,16 @@ import Icon from './Icon.astro';
 
             <!-- Contextual WhatsApp Action -->
             <div class="pt-4">
-              <button
-                type="button"
-                data-wa-trigger="concept"
-                data-wa-name={concept.title}
-                data-wa-code={concept.code}
+              <a
+                href={buildWhatsAppLink(SITE_CONFIG.whatsappTemplates.concept(concept.title))}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${concept.drawerCtaLabel} dengan Alurnova via WhatsApp`}
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[52px] px-8 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
               >
                 <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
                 <span>{concept.drawerCtaLabel}</span>
-              </button>
+              </a>
             </div>
           </div>
         );

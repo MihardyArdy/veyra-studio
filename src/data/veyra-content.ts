@@ -70,21 +70,24 @@ export interface FaqItem {
 export const SITE_CONFIG = {
   brandName: 'VEYRA STUDIO',
   brandSubtitle: 'Arsitektur & Desain Interior · Indonesia',
-  title: 'Veyra Studio — Studio Arsitektur & Desain Interior di Indonesia',
+  title: 'Veyra Studio | Portofolio Arsitektur & Interior oleh Alurnova',
   description:
-    'Merancang arsitektur residensial, interior rumah, dan ruang komersial bernuansa modern minimalis yang selaras dengan iklim tropis Indonesia. Konsultasi via WhatsApp.',
-  emailPlaceholder: 'halo@veyrastudio.example',
-  isDemoMode: true,
+    'Jelajahi Veyra Studio, demo portofolio website arsitektur dan desain interior karya Alurnova, dengan studi hunian tropis, ruang komersial, dan material alami.',
+  url: 'https://veyra-studio.alurnova.biz.id/',
+  developerUrl: 'https://alurnova.biz.id/',
+  email: 'halo@alurnova.biz.id',
+  emailSubject: 'Konsultasi Website - Alurnova',
+  whatsappNumber: '62881022467339',
   copyright: '© 2026 Veyra Studio',
   demoDisclaimer:
-    'Website Demonstrasi Portofolio — Veyra Studio adalah brand fiktif. Seluruh konsep proyek, visual, dan data kontak disajikan semata untuk tujuan demonstrasi desain.',
+    'Veyra Studio adalah brand fiktif. Konsep, visual, dan layanan ditampilkan sebagai contoh desain. WhatsApp dan email terhubung ke Alurnova, pengembang situs ini.',
   whatsappTemplates: {
     general:
-      'Halo Veyra Studio, saya tertarik menjadwalkan konsultasi awal untuk proyek desain saya. Boleh saya ceritakan lokasi dan jenis ruang yang sedang direncanakan?',
+      'Halo Alurnova, saya melihat portofolio Veyra Studio dan ingin berdiskusi tentang website untuk proyek saya. Boleh saya ceritakan kebutuhan saya?',
     service: (serviceName: string) =>
-      `Halo Veyra Studio, saya ingin berkonsultasi mengenai layanan ${serviceName}. Rencana lokasi proyek berada di [Kota] dengan tahap saat ini [perencanaan awal / renovasi / bangunan baru].`,
+      `Halo Alurnova, saya melihat contoh layanan ${serviceName} di demo Veyra Studio dan ingin membahas cara menampilkan layanan serupa di website saya.`,
     concept: (conceptName: string) =>
-      `Halo Veyra Studio, saya melihat konsep demonstrasi ${conceptName} di website dan tertarik mendiskusikan arah desain serupa untuk proyek saya.`,
+      `Halo Alurnova, saya melihat studi konsep ${conceptName} di demo Veyra Studio dan tertarik membahas cara menampilkan portofolio serupa di website saya.`,
   },
 } as const;
 
@@ -207,12 +210,12 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'ARSITEKTUR & DESAIN INTERIOR — INDONESIA',
+  eyebrow: 'DEMO PORTOFOLIO ARSITEKTUR · ALURNOVA',
   headlineLine1: 'Ruang yang tenang,',
   headlineLine2: 'dibangun untuk bertahan lama.',
   subheadline:
-    'Kami merancang arsitektur residensial dan interior yang menyatukan ketepatan proporsi, kejujuran material, serta kepekaan terhadap iklim tropis.',
-  primaryCta: 'Konsultasi via WhatsApp',
+    'Studi konsep arsitektur residensial dan interior yang menyatukan ketepatan proporsi, kejujuran material, serta kepekaan terhadap iklim tropis.',
+  primaryCta: 'WhatsApp Alurnova',
   secondaryCta: 'Jelajahi Konsep',
   visualCode: 'VS—01 · Rumah Kala',
   visualMeta: 'Konsep Demonstrasi',
@@ -479,40 +482,34 @@ export const FAQS: FaqItem[] = [
     id: 'faq-wilayah',
     question: 'Apakah Veyra Studio hanya melayani kota tertentu?',
     answer:
-      'Konsultasi awal dan pengembangan konsep dapat dilakukan secara daring untuk seluruh wilayah Indonesia. Kunjungan lapangan dan cakupan koordinasi langsung dibahas berdasarkan lokasi serta skala proyek.',
+      'Veyra Studio adalah brand fiktif dalam portofolio Alurnova. Bagian layanan mencontohkan cara website studio arsitektur menjelaskan cakupan pekerjaan.',
   },
   {
     id: 'faq-konsultasi-saja',
     question:
       'Apakah saya bisa menggunakan layanan konsultasi saja tanpa paket perancangan penuh?',
     answer:
-      'Ya. Layanan Konsultasi Desain dirancang bagi pemilik rumah atau properti yang membutuhkan evaluasi denah, arah estetika, maupun validasi material sebelum mengambil keputusan tahap berikutnya.',
+      'Dalam demo ini, Konsultasi Desain ditampilkan sebagai contoh layanan tersendiri, misalnya untuk evaluasi denah, arah estetika, dan pemilihan material.',
   },
   {
     id: 'faq-durasi',
     question: 'Berapa lama waktu perancangan satu proyek?',
     answer:
-      'Durasi bergantung pada luas, kompleksitas teknis, serta kecepatan umpan balik. Jadwal kerja disusun secara transparan setelah ruang lingkup proyek dipetakan dalam diskusi awal.',
+      'Bagian Proses menggambarkan tahapan perancangan sebagai contoh. Durasi proyek nyata bergantung pada luas, kompleksitas teknis, dan umpan balik.',
   },
   {
     id: 'faq-persiapan',
     question: 'Apa yang perlu saya siapkan sebelum menghubungi lewat WhatsApp?',
     answer:
-      'Cukup sampaikan jenis proyek (hunian baru, renovasi, interior rumah, atau komersial), lokasi umum, dan bila sudah tersedia, perkiraan ukuran atau foto kondisi ruang saat ini.',
+      'Sampaikan tujuan website Anda dan bagian dari demo ini yang ingin dibahas. Pesan WhatsApp diterima oleh Alurnova, pengembang website Veyra Studio.',
   },
 ];
 
 export const CONVERSION_CONTENT = {
   indexLabel: '07 / MULAI PERCAKAPAN',
-  headline: 'Mari membicarakan ruang yang ingin Anda wujudkan.',
+  headline: 'Mari membicarakan website yang ingin Anda wujudkan.',
   subcopy:
-    'Setiap perancangan dimulai dari diskusi tenang mengenai fungsi, lokasi, dan karakter yang ingin Anda rasakan setiap hari—tanpa komitmen di tahap awal.',
-  primaryCta: 'Mulai Konsultasi via WhatsApp',
-  copyEmailCta: 'Salin Email Studio',
-  copiedLabel: 'Tersalin ✓',
+    'Tertarik dengan cara Veyra Studio menampilkan konsep dan portofolio? Hubungi Alurnova untuk membahas kebutuhan website Anda.',
+  primaryCta: 'WhatsApp Alurnova',
   privacyLabel: 'Kebijakan Privasi',
-  footerLinks: {
-    whatsapp: 'WhatsApp',
-    instagram: 'Instagram',
-  },
 } as const;

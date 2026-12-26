@@ -1,5 +1,5 @@
 ---
-import { CONVERSION_CONTENT, SITE_CONFIG } from '../data/veyra-content';
+import { CONVERSION_CONTENT } from '../data/veyra-content';
 import Icon from './Icon.astro';
 ---
 
@@ -14,7 +14,7 @@ import Icon from './Icon.astro';
 >
   <div class="sim-modal-panel w-full max-w-[500px] bg-[#23211D] text-[#ECE8E0] border border-[#34312C] overflow-hidden">
     <div class="flex items-center justify-between px-5 sm:px-7 h-[64px] border-b border-[#34312C]">
-      <span id="notice-modal-label" class="text-mono-meta text-[#C2A682]">Informasi Demonstrasi</span>
+      <span class="text-mono-meta text-[#C2A682]">Informasi Demonstrasi</span>
       <button
         id="notice-modal-close"
         type="button"
@@ -32,8 +32,8 @@ import Icon from './Icon.astro';
       >
         {CONVERSION_CONTENT.privacyLabel}
       </h2>
-      <p id="notice-modal-body" class="text-body-std text-[#B3ABA0] leading-relaxed">
-        {SITE_CONFIG.demoDisclaimer}
+      <p class="text-body-std text-[#B3ABA0] leading-relaxed">
+        Veyra Studio adalah demo portofolio Alurnova. Situs ini tidak memakai pelacak pihak ketiga atau menyimpan formulir kontak. Jika Anda memilih WhatsApp atau email, pesan yang Anda kirim akan diterima oleh Alurnova melalui layanan tersebut.
       </p>
       <div class="pt-2">
         <button

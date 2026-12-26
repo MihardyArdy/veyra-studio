@@ -1,4 +1,5 @@
 ---
+import { buildWhatsAppLink } from '../lib/whatsapp';
 import {
   CONVERSION_CONTENT,
   FAQ_HEADER,
@@ -7,6 +8,8 @@ import {
   SITE_CONFIG,
 } from '../data/veyra-content';
 import Icon from './Icon.astro';
+
+const emailHref = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(SITE_CONFIG.emailSubject)}`;
 ---
 
 <section
@@ -20,9 +23,9 @@ import Icon from './Icon.astro';
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-7 pb-20 md:pb-28 lg:pb-32 border-b border-[#34312C]">
       <div class="lg:col-span-4">
         <p class="scroll-fade-up text-mono-meta text-[#C2A682] mb-4">{FAQ_HEADER.indexLabel}</p>
-        <p class="scroll-fade-up font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.18] text-[#ECE8E0] max-w-[16ch]">
+        <h2 class="scroll-fade-up font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.18] text-[#ECE8E0] max-w-[16ch]">
           Beberapa hal sebelum kita mulai.
-        </p>
+        </h2>
       </div>
 
       <div class="lg:col-span-8" id="faq-list">
@@ -84,33 +87,44 @@ import Icon from './Icon.astro';
         </p>
 
         <div class="scroll-fade-up flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 mt-10 md:mt-12">
-          <button
-            type="button"
-            data-wa-trigger="general"
-            data-wa-label="Penutup · Mulai Konsultasi via WhatsApp"
+          <a
+            href={buildWhatsAppLink()}
+            target="_blank"
+            rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[54px] px-9 bg-[#ECE8E0] text-[#161513] text-ui hover:bg-[#C2A682] transition-colors duration-300 cursor-pointer"
           >
             <Icon name="whatsapp" class="w-4 h-4 shrink-0" />
             <span>{CONVERSION_CONTENT.primaryCta}</span>
-          </button>
+          </a>
 
-          <button
-            id="copy-email-btn"
-            type="button"
-            data-email={SITE_CONFIG.emailPlaceholder}
-            class="editorial-underline self-start sm:self-auto min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+          <a
+            href={emailHref}
+            class="editorial-underline self-start sm:self-auto min-h-[48px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300"
           >
-            <Icon name="copy" class="w-3.5 h-3.5 copy-icon-default" />
-            <Icon name="check" class="w-3.5 h-3.5 copy-icon-done hidden text-[#C2A682]" />
-            <span id="copy-email-label">{CONVERSION_CONTENT.copyEmailCta}</span>
-          </button>
+            <span>Kirim Email</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        <p class="scroll-fade-up text-mono-meta text-[#B3ABA0] mt-5">
-          {SITE_CONFIG.emailPlaceholder}
-          <span class="text-[#C2A682]"> · placeholder sebelum produksi</span>
-        </p>
-        <span id="copy-email-live" class="sr-only" aria-live="polite"></span>
+        <div class="scroll-fade-up mt-5">
+          <p class="flex flex-wrap items-center gap-x-1.5 text-mono-meta text-[#B3ABA0]">
+            <span>Email Alurnova</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-[#ECE8E0] select-all">{SITE_CONFIG.email}</span>
+              <button
+                id="copy-email-btn"
+                type="button"
+                aria-label="Salin alamat email Alurnova"
+                title="Salin alamat email Alurnova"
+                class="inline-flex size-11 items-center justify-center text-[#B3ABA0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
+              >
+                <Icon name="copy" class="w-3.5 h-3.5 copy-icon-default" />
+                <Icon name="check" class="w-3.5 h-3.5 copy-icon-done hidden text-[#C2A682]" />
+              </button>
+            </span>
+          </p>
+          <span id="copy-email-live" class="sr-only text-[13px] text-[#B3ABA0]" role="status"></span>
+        </div>
       </div>
     </div>
 
@@ -140,29 +154,21 @@ import Icon from './Icon.astro';
         </nav>
 
         <div class="md:col-span-3 md:text-right flex flex-wrap md:justify-end gap-x-5 gap-y-2">
-          <button
-            type="button"
-            data-wa-trigger="general"
-            data-wa-label="Footer · WhatsApp"
+          <a
+            href={buildWhatsAppLink()}
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center min-h-[44px] text-ui text-[#ECE8E0] hover:text-[#C2A682] transition-colors duration-300 cursor-pointer"
           >
-            {CONVERSION_CONTENT.footerLinks.whatsapp}
-          </button>
-          <span class="hidden md:inline-flex items-center text-[#34312C]" aria-hidden="true">·</span>
-          <button
-            type="button"
-            data-notice-open="instagram"
-            class="inline-flex items-center min-h-[44px] text-ui text-[#B3ABA0] hover:text-[#ECE8E0] transition-colors duration-300 cursor-pointer"
-          >
-            {CONVERSION_CONTENT.footerLinks.instagram}
-          </button>
+            WhatsApp Alurnova
+          </a>
         </div>
       </div>
 
       <!-- Explicit Portfolio Demo Disclaimer Strip -->
       <div class="border-t border-[#34312C] py-6">
         <p class="text-[13px] leading-relaxed text-[#B3ABA0] max-w-[82ch]">
-          <span class="text-[#C2A682] font-medium">Mode Demonstrasi — </span>
+          <span class="text-[#C2A682] font-medium">Demo Portofolio. </span>
           {SITE_CONFIG.demoDisclaimer}
         </p>
       </div>
@@ -170,6 +176,12 @@ import Icon from './Icon.astro';
       <!-- Bottom Datum Row -->
       <div class="border-t border-[#34312C] pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <p class="text-mono-meta text-[#B3ABA0]">{SITE_CONFIG.copyright}</p>
+        <a
+          href={SITE_CONFIG.developerUrl}
+          class="inline-flex items-center self-start sm:self-auto min-h-[40px] text-mono-meta text-[#B3ABA0] hover:text-[#C2A682] transition-colors duration-300"
+        >
+          Designed &amp; Developed by Alurnova
+        </a>
         <button
           type="button"
           data-notice-open="privacy"
